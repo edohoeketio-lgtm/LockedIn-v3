@@ -1,0 +1,145 @@
+import { Card } from '@/components/ui/Card';
+import { ScalePressable } from '@/components/ui/ScalePressable';
+import { ThemedText } from '@/components/ui/ThemedText';
+import { Colors } from '@/constants/Colors';
+import { Layout } from '@/constants/Layout';
+import { useStorage } from '@/context/StorageContext';
+import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
+import React, { useMemo } from 'react';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+export default function VisionScreen() {
+    const { visionDoc } = useStorage();
+    const router = useRouter();
+
+    const pillars = useMemo(() => {
+        if (!visionDoc?.pillars) return [];
+        return Object.entries(visionDoc.pillars).map(([key, data]) => ({
+            key,
+            title: key.charAt(0).toUpperCase() + key.slice(1),
+            data
+        })).filter(p => p.data); // Filter out undefined pillars if any
+    }, [visionDoc]);
+
+    return (
+        <SafeAreaView style={styles.container}>
+            <View style={styles.header}>
+                <ThemedText variant="largeTitle" weight="bold">{visionDoc?.title || 'Vision'}</ThemedText>
+                <ThemedText variant="caption1" color={Colors.text.tertiary} style={{ marginTop: 4 }}>
+                    Daily execution compounds.
+                </ThemedText>
+            </View>
+            <ScrollView contentContainerStyle={styles.content}>
+                {/* HERO CARD - Link to Full Manifesto */}
+                <ScalePressable onPress={() => router.push('/manifesto')}>
+                    <Card style={[styles.goalCard, styles.visionCard]}>
+                        <View style={styles.visionRow}>
+                            <View style={{ flex: 1 }}>
+                                <ThemedText variant="caption1" color={Colors.accent} style={{ marginBottom: 4 }}>
+                                    BLUEPRINT
+                                </ThemedText>
+                                <ThemedText variant="title3" weight="semibold" style={{ marginBottom: 6 }}>
+                                    Full Vision & Rules
+                                </ThemedText>
+                                <ThemedText variant="caption1" color={Colors.text.secondary} numberOfLines={2}>
+                                    {visionDoc?.definitionOfSuccess || "Define your 2026 success..."}
+                                </ThemedText>
+                            </View>
+                            <Ionicons name="chevron-forward" size={20} color={Colors.text.tertiary} />
+                        </View>
+                    </Card>
+                </ScalePressable>
+
+                {/* PILLARS */}
+                {pillars.map((pillar) => (
+                    <ScalePressable key={pillar.key} onPress={() => router.push(`/manifesto?section=${pillar.key}`)}>
+                        <Card style={styles.goalCard}>
+                            <View style={styles.cardHeader}>
+                                <ThemedText variant="caption1" color={Colors.accent} style={{ marginBottom: 4 }}>
+                                    PILLAR
+                                </ThemedText>
+                            </View>
+
+                            <ThemedText variant="title3" weight="semibold" style={{ marginBottom: 8 }}>
+                                {pillar.title}
+                            </ThemedText>
+                            
+                            {/* Dynamic Description based on Pillar Type */}
+                            <ThemedText variant="body" color={Colors.text.secondary} style={{ marginBottom: 16 }} numberOfLines={3}>
+                                {pillar.data?.floorText && `Floor: ${pillar.data.floorText}\n`}
+                                {pillar.data?.target && `Target: ${pillar.data.target}\n`}
+                                {pillar.data?.identity && `Identity: ${pillar.data.identity}\n`}
+                                {pillar.data?.baseline && `Baseline: ${pillar.data.baseline}`}
+                                {!pillar.data?.floorText && !pillar.data?.target && !pillar.data?.identity && !pillar.data?.baseline && "Tap to view details."}
+                            </ThemedText>
+                            
+                            {/* KPI / Metric Preview (First Success Metric) */}
+                            {pillar.data?.successMetrics && pillar.data.successMetrics.length > 0 && (
+                                <View style={styles.metricRow}>
+                                    <Ionicons name="flag-outline" size={14} color={Colors.text.tertiary} />
+                                    <ThemedText variant="caption2" color={Colors.text.tertiary}>
+                                        {pillar.data.successMetrics[0]}
+                                    </ThemedText>
+                                </View>
+                            )}
+                        </Card>
+                    </ScalePressable>
+                ))}
+            </ScrollView>
+        </SafeAreaView>
+    );
+}
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: Colors.background,
+    },
+    header: {
+        paddingHorizontal: Layout.spacing.lg,
+        paddingTop: Layout.spacing.md,
+        paddingBottom: Layout.spacing.md,
+    },
+    content: {
+        padding: Layout.spacing.lg,
+        paddingTop: 0,
+    },
+    goalCard: {
+        marginBottom: Layout.spacing.md,
+        minHeight: 120, // Aesthetic Minimum
+    },
+    visionCard: {
+        borderColor: Colors.accent + '30',
+        borderWidth: 1,
+        backgroundColor: Colors.surfaceHighlight + '40',
+    },
+    visionRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+    },
+    cardHeader: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+    },
+    progressBarBg: {
+        height: 6,
+        backgroundColor: Colors.surfaceHighlight,
+        borderRadius: 100,
+        overflow: 'hidden',
+    },
+    progressBarFill: {
+        height: '100%',
+        backgroundColor: Colors.accent,
+        borderRadius: 100,
+    },
+    metricRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 6,
+        paddingTop: 8,
+        borderTopWidth: StyleSheet.hairlineWidth,
+        borderTopColor: Colors.border,
+    }
+});

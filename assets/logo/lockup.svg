@@ -1,0 +1,24 @@
+<svg width="4000" height="1000" viewBox="0 0 400 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@700;800&amp;display=swap');
+    </style>
+  </defs>
+  
+  <!-- Group centering -->
+  <g transform="translate(60, 20)">
+      <!-- Locked Text -->
+      <text x="0" y="45" font-family="'Source Sans 3', sans-serif" font-weight="700" font-size="48" fill="#FFFFFF" letter-spacing="-1">
+        Locked
+      </text>
+      
+      <!-- Badge 'In' -->
+      <!-- Rect: rounded squircle feel -->
+      <rect x="156" y="0" width="64" height="64" rx="16" ry="16" fill="#0EA5E9" />
+      
+      <!-- In Text -->
+      <text x="188" y="45" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-weight="800" font-size="36" fill="#FFFFFF">
+        In
+      </text>
+  </g>
+</svg>

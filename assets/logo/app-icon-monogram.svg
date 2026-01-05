@@ -1,0 +1,23 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@700&amp;display=swap');
+    </style>
+    <filter id="inner-shadow">
+        <feOffset dx="0" dy="4"/>
+        <feGaussianBlur stdDeviation="4" result="offset-blur"/>
+        <feComposite operator="out" in="SourceGraphic" in2="offset-blur" result="inverse"/>
+        <feFlood flood-color="black" flood-opacity="0.2" result="color"/>
+        <feComposite operator="in" in="color" in2="inverse" result="shadow"/>
+        <feComposite operator="over" in="shadow" in2="SourceGraphic"/>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1024" height="1024" fill="#0B0B0F" />
+  
+  <!-- Monogram 'LI' -->
+  <text x="512" y="620" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-weight="700" font-size="480" fill="#FFFFFF" letter-spacing="-10" filter="url(#inner-shadow)">
+    LI
+  </text>
+</svg>
